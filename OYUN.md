@@ -86,3 +86,10 @@ Tüm ses dosyaları ticari kullanıma açık **CC0 1.0** lisanslıdır (CC-BY-NC
 | `assets/audio/bgm/bgm_world3.ogg` | Dünya 3 Ispanak Fabrikası döngüsel müziği | Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim) | CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık) |
 | `assets/audio/bgm/bgm_world4.ogg` | Dünya 4 İnşaat Alanı döngüsel müziği | Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim) | CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık) |
 | `assets/audio/bgm/bgm_boss.ogg` | Boss (Bluto) dövüşü döngüsel müziği | Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim) | CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık) |
+
+## Sürüm notları
+- **v1.0.1**
+  - Hitbox'lar düzeltildi. Hasar ve yumruk kontrolleri artık tam kare (şeffaf boşluk dahil) yerine çizimin görünen piksellerinden ya da fizik gövdesinden yapılıyor (`systems/Hitbox.js`). Düşman gövdeleri yürüme karesinin görünen piksellerine oturtuluyor ve yön değişince kaymıyor.
+  - Düşman yumruğu yalnızca kendi gövdesinin önünde kısa bir menzile vuruyor (`strikeReach`, varsayılan 40). Bluto'nun sopası boyunun üst %42'sini süpürüyor: eğilen Popeye altından geçer.
+  - Swee'Pea kucaktayken beşiğin üstünde zıplayan sarı ok çıkıyor. Beşik ekran dışındaysa ok ekran kenarında beşiği gösteriyor. "Beşiğine götür" ipucu her 6 saniyede bir tekrar ediyor.
+  - Bebek kucaktayken eğilme kapalı kalmaya devam ediyor (bilerek böyle).

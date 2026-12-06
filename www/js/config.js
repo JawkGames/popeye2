@@ -3,7 +3,7 @@
  * All physics, speeds, damages, scores, muscle-arm values, difficulties, AdMob IDs, and version live here.
  */
 export const CONFIG = {
-  surum: '1.0.0',
+  surum: '1.0.1',
 
   // Base design viewport (16:9 safe core; ultrawide extends parallax/world seamlessly with zero black bars)
   baseWidth: 1920,

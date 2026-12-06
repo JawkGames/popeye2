@@ -1,5 +1,6 @@
 import { CONFIG } from '../config.js';
 import { audioManager } from '../systems/AudioManager.js';
+import { bodyRect } from '../systems/Hitbox.js';
 
 /**
  * Popeye Player Controller — All 22 animations, variable jump, coyote time, jump buffer,
@@ -229,6 +230,12 @@ export class Player {
       this.lives = CONFIG.player.maxLives;
     }
     this.playAnim('popeye_idle', true);
+  }
+
+  /** Damage-receiving box = physics body (shrinks when crouching), slightly forgiving at the sides. */
+  getHurtRect() {
+    if (!this._hurtRect) this._hurtRect = new Phaser.Geom.Rectangle();
+    return bodyRect(this.body, 0.1, this._hurtRect);
   }
 
   getPunchHitbox() {

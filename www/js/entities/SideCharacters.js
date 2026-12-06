@@ -47,6 +47,8 @@ export class SideCharacters {
     this.sweepeas.push({
       sprite,
       crib,
+      guide: this.createGuideArrow(),
+      toastTimer: 0,
       startX,
       startY,
       cribX,
@@ -57,6 +59,49 @@ export class SideCharacters {
       cryCooldown: 0,
       activated: false,
     });
+  }
+
+  /** Bouncing yellow arrow that points down at the crib (or toward it from the screen edge). */
+  createGuideArrow() {
+    const g = this.scene.add.graphics().setDepth(45).setVisible(false);
+    const pts = [
+      { x: -22, y: -70 }, { x: 22, y: -70 }, { x: 22, y: -30 },
+      { x: 44, y: -30 }, { x: 0, y: 0 }, { x: -44, y: -30 }, { x: -22, y: -30 },
+    ];
+    g.fillStyle(0xffeb3b, 1);
+    g.lineStyle(7, 0x1b1420, 1);
+    g.fillPoints(pts, true);
+    g.strokePoints(pts, true);
+    return g;
+  }
+
+  updateGuideArrow(sp, dt) {
+    const g = sp.guide;
+    g.setVisible(true);
+    const view = this.scene.cameras.main.worldView;
+    const bob = Math.sin(this.scene.time.now * 0.008) * 14;
+    const targetX = sp.cribX;
+    const targetY = sp.cribY - 120;
+    const margin = 90;
+    const onScreen = targetX > view.x + margin && targetX < view.right - margin
+      && targetY > view.y + margin && targetY < view.bottom - margin;
+
+    if (onScreen) {
+      g.setPosition(targetX, targetY + bob).setRotation(0).setScale(1);
+    } else {
+      // Pin to the screen edge, pointing toward the crib
+      const cx = Phaser.Math.Clamp(targetX, view.x + margin, view.right - margin);
+      const cy = Phaser.Math.Clamp(targetY, view.y + margin + 60, view.bottom - margin);
+      const ang = Phaser.Math.Angle.Between(cx, cy, targetX, targetY);
+      g.setPosition(cx, cy).setRotation(ang - Math.PI / 2).setScale(0.85 + Math.abs(bob) * 0.006);
+    }
+
+    // Repeat the delivery hint while Popeye is still far from the crib
+    sp.toastTimer -= dt;
+    if (sp.toastTimer <= 0 && Math.abs(this.scene.player.sprite.x - sp.cribX) > 300) {
+      sp.toastTimer = 6;
+      this.scene.showToast('deliverSweepea');
+    }
   }
 
   spawnWimpy(def, T) {
@@ -161,6 +206,7 @@ export class SideCharacters {
   resetSweepeasOnRespawn() {
     for (const sp of this.sweepeas) {
       if (sp.state === 'rescued') continue;
+      sp.guide.setVisible(false);
       sp.state = 'crawling';
       sp.activated = false;
       sp.sprite.setVisible(true);
@@ -216,7 +262,7 @@ export class SideCharacters {
           sp.sprite.setVisible(false);
           player.carryingBaby = sp;
           audioManager.playSfx('baby_laugh', { volume: 0.8 });
-          this.scene.showToast('deliverSweepea');
+          sp.toastTimer = 0; // show the hint immediately
           continue;
         }
 
@@ -235,9 +281,11 @@ export class SideCharacters {
           });
         }
       } else if (sp.state === 'carried') {
+        this.updateGuideArrow(sp, dt);
         // Check drop-off at safe crib
         if (Math.abs(px - sp.cribX) < 88 && Math.abs(py - sp.cribY) < 115) {
           sp.state = 'rescued';
+          sp.guide.setVisible(false);
           player.carryingBaby = null;
           sp.sprite.setVisible(true);
           sp.sprite.setPosition(sp.cribX, sp.cribY - 12);

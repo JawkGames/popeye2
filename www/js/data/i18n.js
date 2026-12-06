@@ -104,7 +104,7 @@ export const TRANSLATIONS = {
     needSpinach: 'KAS GÜCÜ YETERSİZ! ISPANAK BUL!',
     needBurgers: 'WIMPY’YE HAMBURGERLERİ GÖTÜR!',
     saveSweepea: "SWEE'PEA DÜŞMEDEN YAKALA!",
-    deliverSweepea: "SWEE'PEA'YI GÜVENLİ YERE BIRAK!",
+    deliverSweepea: "SWEE'PEA'YI BEŞİĞİNE GÖTÜR!",
     defuseBombs: 'YANGINLI BOMBALARI SÖNDÜR!',
     jeepBonus: 'JEEP BONUSU +1000!',
     blutoEscaped: 'BLUTO OLIVE’İ KAPIP KAÇTI!',

@@ -417,14 +417,14 @@ export class GameScene extends Phaser.Scene {
         for (const en of this.enemies) {
           if (en.state === 'dead' || en.sleeping || !en.sprite.active) continue;
           if (this.player.punchHitSet.has(en)) continue;
-          if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, en.sprite.getBounds())) {
+          if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, en.getHurtRect())) {
             this.player.punchHitSet.add(en);
             en.takeDamage(dmg, kb, isSuper);
           }
         }
 
         if (this.boss && this.boss.sprite.active && !this.player.punchHitSet.has(this.boss)) {
-          if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, this.boss.sprite.getBounds())) {
+          if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, this.boss.getHurtRect())) {
             this.player.punchHitSet.add(this.boss);
             this.boss.takeDamage(dmg, this.player.sprite.x, false);
           }
@@ -436,11 +436,11 @@ export class GameScene extends Phaser.Scene {
 
       // Update Enemies with off-screen sleep culling
       const camRect = this.cameras.main.worldView;
-      const pRect = this.player.sprite.getBounds();
+      const pRect = this.player.getHurtRect();
       for (const en of this.enemies) {
         en.update(dt, this.player, camRect);
         if (en.state !== 'dead' && !en.sleeping && en.sprite.active && !this.player.dead) {
-          if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, en.sprite.getBounds())) {
+          if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, en.getHurtRect())) {
             if (this.player.superTimer > 0) {
               en.takeDamage(99, this.player.facing * 850, true);
             } else if (en.state !== 'hurt') {

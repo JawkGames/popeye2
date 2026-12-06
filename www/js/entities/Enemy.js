@@ -1,6 +1,7 @@
 import { CONFIG } from '../config.js';
 import { ENEMIES } from '../data/enemies.js';
 import { audioManager } from '../systems/AudioManager.js';
+import { fitBodyToFrame, syncBodyFlip, spriteRect, bodyRect, frontRect, overlaps } from '../systems/Hitbox.js';
 
 /**
  * Data-driven Enemy Controller with off-screen camera sleep/wake for 60 FPS!
@@ -30,8 +31,10 @@ export class Enemy {
     this.sprite.setData('enemyRef', this);
 
     this.body = this.sprite.body;
-    this.body.setSize(this.def.bodyW, this.def.bodyH, false);
-    this.body.setOffset((this.sprite.width - this.def.bodyW) * 0.5, this.sprite.height * 0.93 - this.def.bodyH);
+    // Body fitted to the real opaque pixels of the walk frame (no transparent padding!)
+    fitBodyToFrame(this.sprite, `${this.def.anims.walk}_0`, this.def.bodyInsetX ?? 0.15, this.def.bodyInsetTop ?? 0.08);
+    this.hurtRect = new Phaser.Geom.Rectangle();
+    this.strikeRect = new Phaser.Geom.Rectangle();
     if (this.def.flying) {
       this.body.allowGravity = false;
     } else {
@@ -39,8 +42,7 @@ export class Enemy {
       this.body.setCollideWorldBounds(true);
     }
 
-    this.facing = -1;
-    this.sprite.setFlipX(true);
+    this.setFacing(-1);
     this.state = 'patrol'; // patrol | telegraph | attack | hurt | dead
     this.stateTimer = 0;
     this.attackCooldown = 0.6 + Math.random() * 0.6;
@@ -49,6 +51,17 @@ export class Enemy {
     this.diveOriginY = this.homeY;
 
     this.sprite.play(this.def.anims.walk);
+  }
+
+  setFacing(dir) {
+    this.facing = dir;
+    this.sprite.setFlipX(dir < 0);
+    syncBodyFlip(this.sprite);
+  }
+
+  /** Visible-pixel rectangle of the current animation frame (contact damage & punch target). */
+  getHurtRect() {
+    return spriteRect(this.sprite, this.def.hurtInsetX ?? 0.14, this.def.hurtInsetY ?? 0.08, this.hurtRect);
   }
 
   setSleeping(sleep) {
@@ -132,12 +145,11 @@ export class Enemy {
       if (this.state === 'patrol') {
         this.body.setVelocityX(this.facing * this.speed);
         this.body.setVelocityY(Math.sin(this.scene.time.now * 0.005) * 35);
-        if (this.sprite.x <= this.patrolMinX) { this.facing = 1; this.sprite.setFlipX(false); }
-        if (this.sprite.x >= this.patrolMaxX) { this.facing = -1; this.sprite.setFlipX(true); }
+        if (this.sprite.x <= this.patrolMinX) { this.setFacing(1); }
+        if (this.sprite.x >= this.patrolMaxX) { this.setFacing(-1); }
 
         if (absDx < this.def.diveRangeX && this.attackCooldown <= 0 && dy > 20 && dy < 420) {
-          this.facing = dx >= 0 ? 1 : -1;
-          this.sprite.setFlipX(this.facing < 0);
+          this.setFacing(dx >= 0 ? 1 : -1);
           this.state = 'telegraph';
           this.stateTimer = this.def.attackTelegraph;
           this.body.setVelocity(0, -40);
@@ -173,17 +185,14 @@ export class Enemy {
     if (this.state === 'patrol') {
       this.body.setVelocityX(this.facing * this.speed);
       if (this.sprite.x <= this.patrolMinX || this.body.blocked.left) {
-        this.facing = 1;
-        this.sprite.setFlipX(false);
+        this.setFacing(1);
       } else if (this.sprite.x >= this.patrolMaxX || this.body.blocked.right) {
-        this.facing = -1;
-        this.sprite.setFlipX(true);
+        this.setFacing(-1);
       }
 
       const inRange = absDx <= (this.def.attackRange || 110) && Math.abs(dy) < 160;
       if (inRange && this.attackCooldown <= 0) {
-        this.facing = dx >= 0 ? 1 : -1;
-        this.sprite.setFlipX(this.facing < 0);
+        this.setFacing(dx >= 0 ? 1 : -1);
         this.state = 'telegraph';
         this.stateTimer = this.def.attackTelegraph;
         this.body.setVelocityX(0);
@@ -217,7 +226,6 @@ export class Enemy {
 
   executeAttack(player) {
     const absDx = Math.abs(player.sprite.x - this.sprite.x);
-    const absDy = Math.abs(player.sprite.y - this.sprite.y);
 
     if (this.def.behavior === 'thrower' || (this.def.behavior === 'throw_and_brawl' && absDx > (this.def.meleeRange || 115))) {
       const vx = this.facing * (this.def.projectileSpeedX || 390);
@@ -234,9 +242,11 @@ export class Enemy {
       return;
     }
 
-    // Melee lunge / punch
+    // Melee lunge / punch: the fist only reaches a short way past the enemy's own body
     this.body.setVelocityX(this.facing * 240);
-    if (absDx < (this.def.meleeRange || this.def.attackRange || 115) + 18 && absDy < 105) {
+    const reach = (this.def.strikeReach || 40) * Math.abs(this.sprite.scaleX);
+    frontRect(this.body, this.facing, reach, 0.12, 0.6, this.strikeRect);
+    if (overlaps(this.strikeRect, player.getHurtRect())) {
       player.takeHit(this.sprite.x, Boolean(this.def.knockdownPlayer));
     }
   }

@@ -1,6 +1,7 @@
 import { CONFIG } from '../config.js';
 import { BOSSES } from '../data/enemies.js';
 import { audioManager } from '../systems/AudioManager.js';
+import { spriteRect, bodyRect, frontRect, overlaps } from '../systems/Hitbox.js';
 
 /**
  * Boss Bluto — Drives all 4 World Boss Showdowns:
@@ -41,7 +42,20 @@ export class BossBluto {
     this.slamShadow = null;
     this.hurtCooldown = 0;
 
+    this.hurtRect = new Phaser.Geom.Rectangle();
+    this.attackRect = new Phaser.Geom.Rectangle();
+
     this.sprite.play('bluto_idle');
+  }
+
+  /** Visible-pixel rectangle of Bluto's current frame (punch target). */
+  getHurtRect() {
+    return spriteRect(this.sprite, 0.12, 0.06, this.hurtRect);
+  }
+
+  /** Damage box for Bluto's own body (charge contact). */
+  getBodyRect() {
+    return bodyRect(this.body, 0.08, this.attackRect);
   }
 
   getPhaseConfig() {
@@ -191,9 +205,9 @@ export class BossBluto {
       this.stateTimer -= dt;
       // Active club swing arc at HEAD HEIGHT (Popeye CROUCHES to dodge cleanly!)
       if (this.stateTimer > 0.14 && this.stateTimer < 0.34) {
-        const dist = Math.abs(player.sprite.x - (this.sprite.x + this.facing * 92));
-        const dy = Math.abs(player.sprite.y - this.sprite.y);
-        if (dist < 105 && dy < 70 && !player.isCrouching) {
+        // Club sweeps the upper 42% of Bluto's height -> a crouched Popeye's lower hurtbox slips under it
+        frontRect(this.body, this.facing, 120 * this.sprite.scaleX, 0.0, 0.42, this.attackRect);
+        if (overlaps(this.attackRect, player.getHurtRect())) {
           player.takeHit(this.sprite.x, true);
         }
       }
@@ -206,7 +220,7 @@ export class BossBluto {
     if (this.state === 'charge') {
       this.stateTimer -= dt;
       this.body.setVelocityX(this.facing * this.def.chargeSpeed * spdScale);
-      if (Math.abs(player.sprite.x - this.sprite.x) < 72 && Math.abs(player.sprite.y - this.sprite.y) < 115) {
+      if (overlaps(this.getBodyRect(), player.getHurtRect())) {
         player.takeHit(this.sprite.x, true);
       }
       if (this.stateTimer <= 0 || (this.facing > 0 && this.body.blocked.right) || (this.facing < 0 && this.body.blocked.left)) {
@@ -250,7 +264,9 @@ export class BossBluto {
         audioManager.playSfx('anvil_clang', { volume: 0.85 });
         this.scene.cameras.main.shake(220, 0.012);
         this.scene.spawnParticles('fx_dust', this.sprite.x, this.sprite.y, 12);
-        if (Math.abs(player.sprite.x - this.sprite.x) < 135 && Math.abs(player.sprite.y - this.sprite.y) < 95) {
+        // Shockwave: a low band on the ground either side of the landing point
+        this.attackRect.setTo(this.sprite.x - 135, this.sprite.y - 70, 270, 70);
+        if (overlaps(this.attackRect, player.getHurtRect())) {
           player.takeHit(this.sprite.x, true);
         }
         this.finishMove(1.0 / spdScale);

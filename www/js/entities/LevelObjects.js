@@ -2,6 +2,7 @@ import { CONFIG } from '../config.js';
 import { HAZARDS } from '../data/hazards.js';
 import { ITEMS } from '../data/items.js';
 import { audioManager } from '../systems/AudioManager.js';
+import { spriteRect } from '../systems/Hitbox.js';
 
 /**
  * Data-driven LevelObjects Manager.
@@ -448,7 +449,7 @@ export class LevelObjects {
   hitBreakables(punchRect, player) {
     for (const b of this.breakables) {
       if (b.broken || !b.sprite.active) continue;
-      if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, b.sprite.getBounds())) {
+      if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, spriteRect(b.sprite))) {
         const req = b.def.minMuscleStage || CONFIG.muscle.breakWallMinStage;
         if (player.muscleStage < req && player.superTimer <= 0) {
           audioManager.playSfx('anvil_clang', { volume: 0.45, rate: 1.3 });
@@ -476,7 +477,7 @@ export class LevelObjects {
   deflectProjectiles(punchRect, player) {
     for (const p of this.projectilePool) {
       if (!p.active || !p.getData('deflectable') || p.getData('deflected')) continue;
-      if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, p.getBounds())) {
+      if (Phaser.Geom.Intersects.RectangleToRectangle(punchRect, spriteRect(p))) {
         p.setData('deflected', true);
         p.body.setVelocity(player.facing * 720, -240);
         audioManager.playSfx('hit', { volume: 0.9, rate: 1.15 });
@@ -496,7 +497,7 @@ export class LevelObjects {
     const now = this.scene.time.now * 0.001;
     const px = player.sprite.x;
     const py = player.sprite.y;
-    const pRect = player.sprite.getBounds();
+    const pRect = player.getHurtRect();
 
     // Update swinging rope visuals
     for (const r of this.ropes) {
@@ -579,7 +580,7 @@ export class LevelObjects {
         const k = 1 - (t - (pDef.telegraphDuration + pDef.slamDuration + pDef.holdDuration)) / Math.max(0.1, rem);
         pr.sprite.setPosition(pr.x, pr.topY + k * pr.dropPx);
       }
-      if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, pr.sprite.getBounds())) {
+      if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, spriteRect(pr.sprite))) {
         player.takeHit(pr.x, true);
       }
     }
@@ -598,7 +599,7 @@ export class LevelObjects {
       } else if (fp.t < fDef.telegraphDuration + fDef.activeDuration) {
         fp.jet.setVisible(true);
         fp.jet.setScale(0.95 + Math.sin(now * 45) * 0.08, 1);
-        if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, fp.jet.getBounds())) {
+        if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, spriteRect(fp.jet))) {
           player.takeHit(fp.x, false);
         }
       } else {
@@ -625,7 +626,7 @@ export class LevelObjects {
         }
       } else if (fw.state === 'fall') {
         fw.sprite.y += fw.def.fallSpeed * dt;
-        if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, fw.sprite.getBounds())) {
+        if (Phaser.Geom.Intersects.RectangleToRectangle(pRect, spriteRect(fw.sprite))) {
           player.takeHit(fw.x, true);
         }
         if (fw.sprite.y >= fw.groundY - 28) {
@@ -808,11 +809,11 @@ export class LevelObjects {
       if (p.getData('deflected')) {
         // Deflected barrel hits Boss Bluto!
         const boss = this.scene.boss;
-        if (boss && boss.sprite.active && Phaser.Geom.Intersects.RectangleToRectangle(p.getBounds(), boss.sprite.getBounds())) {
+        if (boss && boss.sprite.active && Phaser.Geom.Intersects.RectangleToRectangle(spriteRect(p), boss.getHurtRect())) {
           boss.takeDamage(3, p.x, true);
           this.recycleProjectile(p);
         }
-      } else if (!player.dead && Phaser.Geom.Intersects.RectangleToRectangle(p.getBounds(), pRect)) {
+      } else if (!player.dead && Phaser.Geom.Intersects.RectangleToRectangle(spriteRect(p), pRect)) {
         if (player.takeHit(p.x, false)) {
           this.recycleProjectile(p);
         }
