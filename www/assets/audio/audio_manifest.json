@@ -1,0 +1,302 @@
+[
+  {
+    "file": "assets/audio/sfx/punch_1.ogg",
+    "purpose": "Yumruk savurma 1",
+    "source": "wyzowl/sfx-kit (whooshes/whoosh-fast-hard.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/punch_2.ogg",
+    "purpose": "Yumruk savurma 2",
+    "source": "wyzowl/sfx-kit (whooshes/whoosh-fast-medium.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/punch_3.ogg",
+    "purpose": "Yumruk savurma 3",
+    "source": "wyzowl/sfx-kit (swishes-and-zips/swish-hard.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/punch_4.ogg",
+    "purpose": "Yumruk savurma 4",
+    "source": "wyzowl/sfx-kit (swishes-and-zips/swish-medium.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/hit_1.ogg",
+    "purpose": "Yumruk isabeti 1",
+    "source": "wyzowl/sfx-kit (impacts/impact-heavy-hard.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/hit_2.ogg",
+    "purpose": "Yumruk isabeti 2",
+    "source": "wyzowl/sfx-kit (impacts/impact-medium-hard.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/hit_3.ogg",
+    "purpose": "Yumruk isabeti 3 (ağır/süper)",
+    "source": "wyzowl/sfx-kit (impacts/impact-deep-hard.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/hurt_1.ogg",
+    "purpose": "Hasar alma 1",
+    "source": "wyzowl/sfx-kit (notifications/notification-failure-knock.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/hurt_2.ogg",
+    "purpose": "Hasar alma 2",
+    "source": "wyzowl/sfx-kit (impacts/impact-deep-firm.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/knockdown.ogg",
+    "purpose": "Yere düşme / serilme",
+    "source": "wyzowl/sfx-kit (impacts/impact-deep-soft.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/jump_1.ogg",
+    "purpose": "Zıplama 1",
+    "source": "wyzowl/sfx-kit (swishes-and-zips/zip-in-medium.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/jump_2.ogg",
+    "purpose": "Zıplama 2",
+    "source": "wyzowl/sfx-kit (swishes-and-zips/zip-in-soft.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/land_1.ogg",
+    "purpose": "Yere iniş 1",
+    "source": "wyzowl/sfx-kit (impacts/impact-medium-soft.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/land_2.ogg",
+    "purpose": "Yere iniş 2",
+    "source": "wyzowl/sfx-kit (impacts/impact-light-firm.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/step_wood_1.ogg",
+    "purpose": "Ahşap ayak sesi 1",
+    "source": "wyzowl/sfx-kit (foley/foley-wood-touch.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/step_wood_2.ogg",
+    "purpose": "Ahşap ayak sesi 2",
+    "source": "wyzowl/sfx-kit (impacts/impact-light-firm.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/step_dirt_1.ogg",
+    "purpose": "Toprak ayak sesi 1",
+    "source": "wyzowl/sfx-kit (foley/foley-fabric-touch.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/step_dirt_2.ogg",
+    "purpose": "Toprak ayak sesi 2",
+    "source": "wyzowl/sfx-kit (impacts/impact-light-soft.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/step_metal_1.ogg",
+    "purpose": "Metal ayak sesi 1",
+    "source": "wyzowl/sfx-kit (impacts/impact-light-hard.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/step_metal_2.ogg",
+    "purpose": "Metal ayak sesi 2",
+    "source": "wyzowl/sfx-kit (mechanical/mechanical-latch-light.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/climb_1.ogg",
+    "purpose": "Merdiven/halat tırmanma 1",
+    "source": "wyzowl/sfx-kit (mechanical/mechanical-ratchet-light.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/climb_2.ogg",
+    "purpose": "Merdiven/halat tırmanma 2",
+    "source": "wyzowl/sfx-kit (foley/foley-wood-slide.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/muscle_grow.ogg",
+    "purpose": "Kas kolu büyümesi",
+    "source": "wyzowl/sfx-kit (shape-changes/transform-inflate.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/muscle_shrink.ogg",
+    "purpose": "Kas kolu küçülmesi",
+    "source": "wyzowl/sfx-kit (shape-changes/transform-deflate.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/burger.ogg",
+    "purpose": "Hamburger toplama / yeme",
+    "source": "wyzowl/sfx-kit (pops/pop-medium-bubble.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/star.ogg",
+    "purpose": "Yıldız / gizli alan ödülü",
+    "source": "wyzowl/sfx-kit (shimmers/shimmer-short-sparkle.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/bomb_defuse.ogg",
+    "purpose": "Bomba fitili söndürme",
+    "source": "wyzowl/sfx-kit (everyday-props/props-splash.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/explosion.ogg",
+    "purpose": "Bomba patlaması",
+    "source": "wyzowl/sfx-kit (cinematic-hits/cinematic-thunder-big.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/heart_loss.ogg",
+    "purpose": "Kalp (can) kaybı",
+    "source": "wyzowl/sfx-kit (notifications/notification-failure-deflate.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/bonus_tick.ogg",
+    "purpose": "Bonus sayacı tik sesi",
+    "source": "wyzowl/sfx-kit (data/data-tick.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/cage_open.ogg",
+    "purpose": "Kafes kilidi açılması",
+    "source": "wyzowl/sfx-kit (mechanical/mechanical-lock-heavy.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/victory.ogg",
+    "purpose": "Bölüm / kurtarma zaferi",
+    "source": "wyzowl/sfx-kit (celebration/celebration-fireworks.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/spring.ogg",
+    "purpose": "Yay zıplatma",
+    "source": "wyzowl/sfx-kit (bounce-spin-zoom/move-spring.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/splash.ogg",
+    "purpose": "Suya düşme sıçraması",
+    "source": "wyzowl/sfx-kit (everyday-props/props-splash.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/ui_click.ogg",
+    "purpose": "Arayüz buton tıklama",
+    "source": "wyzowl/sfx-kit (interface/click-button-firm.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/wall_break.ogg",
+    "purpose": "Kırılabilir duvar yıkılması",
+    "source": "wyzowl/sfx-kit (cinematic-hits/cinematic-slam-big.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/anvil_clang.ogg",
+    "purpose": "Örs / ağır metal düşüşü",
+    "source": "wyzowl/sfx-kit (cinematic-hits/cinematic-metal-big.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/warning.ogg",
+    "purpose": "Tehlike ön uyarı sinyali",
+    "source": "wyzowl/sfx-kit (notifications/notification-alert-clear.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/jeep_appear.ogg",
+    "purpose": "Jeep belirme parıltısı",
+    "source": "wyzowl/sfx-kit (appear-and-vanish/appear-materialise.wav)",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "file": "assets/audio/sfx/spinach.ogg",
+    "purpose": "Ispanak yeme güç fanfarı",
+    "source": "Proje içi sentez (Python/NumPy DSP - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/sfx/bomb_fuse.ogg",
+    "purpose": "Bomba fitili cızırtı döngüsü",
+    "source": "Proje içi sentez (Python/NumPy DSP - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/sfx/baby_laugh.ogg",
+    "purpose": "Swee'Pea bebek gülmesi",
+    "source": "Proje içi sentez (Python/NumPy DSP - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/sfx/baby_cry.ogg",
+    "purpose": "Swee'Pea bebek ağlaması / yardım çağrısı",
+    "source": "Proje içi sentez (Python/NumPy DSP - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/sfx/jeep_chirp.ogg",
+    "purpose": "Jeep bonus 'Jeep-Jeep!' sesi",
+    "source": "Proje içi sentez (Python/NumPy DSP - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/bgm/bgm_menu.ogg",
+    "purpose": "Ana menü denizci müziği (döngüsel)",
+    "source": "Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/bgm/bgm_world1.ogg",
+    "purpose": "Dünya 1 Tersane döngüsel müziği",
+    "source": "Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/bgm/bgm_world2.ogg",
+    "purpose": "Dünya 2 Orman döngüsel müziği",
+    "source": "Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/bgm/bgm_world3.ogg",
+    "purpose": "Dünya 3 Ispanak Fabrikası döngüsel müziği",
+    "source": "Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/bgm/bgm_world4.ogg",
+    "purpose": "Dünya 4 İnşaat Alanı döngüsel müziği",
+    "source": "Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  },
+  {
+    "file": "assets/audio/bgm/bgm_boss.ogg",
+    "purpose": "Boss (Bluto) dövüşü döngüsel müziği",
+    "source": "Proje içi sentez (Python/NumPy çok kanallı müzik - özgün üretim)",
+    "license": "CC0 1.0 (Proje özgün üretimi, ticari kullanıma açık)"
+  }
+]

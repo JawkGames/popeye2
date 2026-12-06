@@ -1,0 +1,17 @@
+{
+  "name": "Popeye 2",
+  "short_name": "Popeye 2",
+  "description": "Modern mobile remake of the 1991 classic Popeye 2 platformer",
+  "start_url": "index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1c2c",
+  "theme_color": "#0d2b45",
+  "icons": [
+    {
+      "src": "assets/ui/app_icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

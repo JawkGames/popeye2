@@ -1,0 +1,23 @@
+{
+  "name": "popeye2-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Popeye 2 (1991) modern mobile remake built with Phaser 4 and Capacitor (no JS bundler)",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "check": "find www/js -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^6.2.0",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/preferences": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
