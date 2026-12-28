@@ -5,6 +5,7 @@ android {
     compileSdk 35
 
     defaultConfig {
+        ndk { debugSymbolLevel 'FULL' }
         applicationId "com.jawk.popeye2"
         minSdk 24
         targetSdk 35
